@@ -4,7 +4,7 @@
 切断時は自動的にルームから抜ける。
 
 [emit (Client -> Server)](#emit-client---server)
-- [emit#join-robby](#emitjoin-robby)
+- [emit#join-lobby](#emitjoin-lobby)
 - [emit#call-game](#emitcall-game)
 - [emit#join-game](#emitjoin-game)
 - [emit#start-game](#emitstart-game)
@@ -50,7 +50,7 @@
 }
 ~~~
 
-### emit#join-robby
+### emit#join-lobby
 ロビーに入る。
 
 ~~~
@@ -59,9 +59,9 @@ request: {}
 response: 
 {
   status: "success",
-  message: "joined robby",
+  message: "joined lobby",
   roomId: "0000",
-  roomType: "robby"
+  roomType: "lobby"
 }
 ~~~
 
@@ -80,7 +80,7 @@ response:
   status: "success",
   message: "joined game room",
   roomId: "550c450ab965015c1ded0cca",
-  robbyType: "game",
+  lobbyType: "game",
   game: [Game](#Game)
 }
 ~~~
@@ -139,7 +139,7 @@ response:
 {
   username: "JohnNakazawa",
   roomId: "0000",
-  roomType: "robby"
+  roomType: "lobby"
 }
 ~~~
 
@@ -151,7 +151,7 @@ response:
 {
   username: "JohnNakazawa",
   roomId: "0000",
-  roomType: "robby"
+  roomType: "lobby"
 }
 ~~~
 
