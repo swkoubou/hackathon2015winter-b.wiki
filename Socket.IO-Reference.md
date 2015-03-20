@@ -1,7 +1,24 @@
 # Socket.IO Reference
 ルームはロビーとゲーム毎に存在する。  
 複数のルームに入ることはできず、ルームを移動した場合は元いたルームから自動的に抜ける。  
-切断時は自動的にルームから抜ける。  
+切断時は自動的にルームから抜ける。
+
+[emit (Client -> Server)](#emit (Client -> Server))
+- [emit#join-robby](#emit#join-robby)
+- [Emit#call-game](#Emit#call-game)
+- [Emit#join-game](#Emit#join-game)
+- [emit#start-game](#emit#start-game)
+
+[on (Server -> Client)](#on (Server -> Client))
+- [on#join-room](#on#join-room)
+- [on#leave-room](#on#leave-room)
+- [on#called-game](#on#called-game)
+- [on#start-game](#on#start-game)
+
+[Object](#Object)
+- [Game](#Game)
+- [User](#User)
+- [Block](#Block)
 
 ## emit (Client -> Server)
 必ず以下の何れかのコールバックが帰ってくる
@@ -64,7 +81,7 @@ response:
   message: "joined game room",
   roomId: "550c450ab965015c1ded0cca",
   robbyType: "game",
-  game: Game
+  game: [Game](#Game)
 }
 ~~~
 
