@@ -3,22 +3,20 @@
 複数のルームに入ることはできず、ルームを移動した場合は元いたルームから自動的に抜ける。  
 切断時は自動的にルームから抜ける。
 
-[emit (Client -> Server)](#emit-Client---Server)
+[emit (Client -> Server)](#emit-client---server)
 - [emit#join-robby](#emitjoin-robby)
 - [emit#call-game](#emitcall-game)
 - [emit#join-game](#emitjoin-game)
 - [emit#start-game](#emitstart-game)
-
-[on (Server -> Client)](#on-Server---Client)
+[on (Server -> Client)](#on-server---client)
 - [on#join-room](#onjoin-room)
 - [on#leave-room](#onleave-room)
 - [on#called-game](#oncalled-game)
 - [on#start-game](#onstart-game)
-
-[Object](#Object)
-- [Game](#Game)
-- [User](#User)
-- [Block](#Block)
+[Object](#object)
+- [Game](#game)
+- [User](#user)
+- [Block](#block)
 
 ## emit (Client -> Server)
 必ず以下の何れかのコールバックが帰ってくる
