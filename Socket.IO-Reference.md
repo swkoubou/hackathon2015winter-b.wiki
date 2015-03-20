@@ -60,6 +60,7 @@ response:
 {
   status: "success",
   message: "joined lobby",
+  users: [User],
   roomId: "0000",
   roomType: "lobby"
 }
@@ -79,6 +80,7 @@ response:
 {
   status: "success",
   message: "joined game room",
+  users: [User],
   roomId: "550c450ab965015c1ded0cca",
   lobbyType: "game",
   game: [Game](#Game)
@@ -98,6 +100,7 @@ response:
 {
   status: "success",
   message: "joined game room",
+  users: [User],
   roomId: "550c450ab965015c1ded0cca",
   roomType: "game",
   game: Game
