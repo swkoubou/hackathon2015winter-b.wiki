@@ -8,11 +8,13 @@
 - [emit#call-game](#emitcall-game)
 - [emit#join-game](#emitjoin-game)
 - [emit#start-game](#emitstart-game)
+
 [on (Server -> Client)](#on-server---client)
 - [on#join-room](#onjoin-room)
 - [on#leave-room](#onleave-room)
 - [on#called-game](#oncalled-game)
 - [on#start-game](#onstart-game)
+
 [Object](#object)
 - [Game](#game)
 - [User](#user)
