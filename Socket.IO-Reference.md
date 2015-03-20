@@ -220,8 +220,7 @@ response:
 ~~~
 {
   _id: "550c46b0b965015c1ded0d2f",
-  lineType1: 1,
-  lineType2: 2,
+  lineTypes: [1, 2],
   type: "normal"
 }
 ~~~
