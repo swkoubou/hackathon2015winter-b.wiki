@@ -10,7 +10,7 @@
 成功時:
 {
   status: "success",
-  messege: "message"
+  messege: "message",
   ...
 }
 ~~~
@@ -19,7 +19,7 @@
 ユーザのリクエストパラメータや状態がInvalid:
 {
   status: "error",
-  messege: "message"
+  messege: "message",
   ...
 }
 ~~~
@@ -28,7 +28,7 @@
 サーバエラー:
 {
   status: "server error",
-  messege: "message"
+  messege: "message",
   ...
 }
 ~~~
@@ -81,9 +81,9 @@ response:
 {
   status: "success",
   message: "joined game room",
-  game: Game,
   roomId: "550c450ab965015c1ded0cca",
-  roomType: "game"
+  roomType: "game",
+  game: Game
 }
 ~~~
 
@@ -92,7 +92,11 @@ response:
 ゲームルームに入っており、ルーム内にユーザが2人居る必要がある。
 
 ~~~
-request: {}
+request:
+{
+  gameLimitSeconds: 5000,
+  delaySeconds: 20
+}
 
 response: 
 {
@@ -101,6 +105,12 @@ response:
   game: Game
 }
 ~~~
+
+|name|default|description|
+|:---|------:|:----------|
+|gameLimitSeconds|5000|ゲームの制限時間(秒)|
+|delaySeconds|20|現在時刻からゲーム開始までのディレイ時間(秒)|
+
 
 ## on (Server -> Client)
 
@@ -150,6 +160,7 @@ response:
 ~~~
 
 ## Object
+詳しくは `lib/model/` を参照。
 
 ### Game
 
@@ -157,16 +168,40 @@ response:
 {
   _id: "550c450ab965015c1ded0cca",
   blockLineTypeNum: 3,
-  createdAt: "2015-03-20T16:04:26.559Z",
   ojamaMaxNum: 10,
   stageHeight: 10,
   stageWidth: 10,
   status: "pending",
-  users: [User]
+  users: [{
+    user: User,
+    score: 0,
+    blocks: [Block]
+  }],
+  startTime: "2015-03-20T16:24:26.559Z",
+  endTime: "2015-03-20T21:24:26.559Z",
+  createdAt: "2015-03-20T16:04:26.559Z"
 }
 ~~~
 
-## User
-{
+### User
 
+~~~
+{
+  _id: "550bde8bbbf8aa9c1bcb327f",
+  name: "JohnNakazawa",
+  status: "playing",
+  game: "550c450ab965015c1ded0cca",
+  createdAt: "2015-03-20T08:47:07.070Z"
 }
+~~~
+
+### Block
+
+~~~
+{
+  _id: "550c46b0b965015c1ded0d2f",
+  lineType1: 1,
+  lineType2: 2,
+  type: "normal"
+}
+~~~
