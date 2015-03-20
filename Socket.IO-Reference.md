@@ -3,17 +3,17 @@
 複数のルームに入ることはできず、ルームを移動した場合は元いたルームから自動的に抜ける。  
 切断時は自動的にルームから抜ける。
 
-[emit (Client -> Server)](#emit (Client -> Server))
-- [emit#join-robby](#emit#join-robby)
-- [Emit#call-game](#Emit#call-game)
-- [Emit#join-game](#Emit#join-game)
-- [emit#start-game](#emit#start-game)
+[emit (Client -> Server)](#emit-Client---Server)
+- [emit#join-robby](#emitjoin-robby)
+- [emit#call-game](#emitcall-game)
+- [emit#join-game](#emitjoin-game)
+- [emit#start-game](#emitstart-game)
 
-[on (Server -> Client)](#on (Server -> Client))
-- [on#join-room](#on#join-room)
-- [on#leave-room](#on#leave-room)
-- [on#called-game](#on#called-game)
-- [on#start-game](#on#start-game)
+[on (Server -> Client)](#on-Server---Client)
+- [on#join-room](#onjoin-room)
+- [on#leave-room](#onleave-room)
+- [on#called-game](#oncalled-game)
+- [on#start-game](#onstart-game)
 
 [Object](#Object)
 - [Game](#Game)
@@ -65,7 +65,7 @@ response:
 }
 ~~~
 
-### Emit#call-game
+### emit#call-game
 ゲームルームを作成し、対戦相手を招待する。  
 ゲームスタートしないとゲームオブジェクトにユーザは追加されず、ゲームの初期化もされない。
 
@@ -85,7 +85,7 @@ response:
 }
 ~~~
 
-### Emit#join-game
+### emit#join-game
 ゲームルームに参加する。
 
 ~~~
