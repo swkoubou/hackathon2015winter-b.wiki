@@ -153,7 +153,6 @@ response:
 ブロックを囲んで消す。  
 囲めない場合はユーザエラーを返す。
 
-
 ~~~
 request:
 {
@@ -174,7 +173,7 @@ response:
 ~~~
 
 |name|default|description|
-|:---|------:|:----------|
+|:---|:------:|:----------|
 |blockQueries.lineTypeIndex|-|ラインの種類 (0: ／, 1: ＼)|
 
 ## on (Server -> Client)
@@ -238,7 +237,7 @@ response:
 ~~~
 
 ### on#block-wrap-erase
-ゲーム中に自分か相手のブロックが囲んで消されたら発生する。
+ゲーム中に自分か相手のブロックが囲まれて消えたら発生する。
 
 ~~~
 response:
