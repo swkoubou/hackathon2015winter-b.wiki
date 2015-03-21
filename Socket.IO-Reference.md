@@ -300,7 +300,6 @@ response:
 
 ~~~
 {
-  _id: "550c46b0b965015c1ded0d2f",
   lineTypes: [1, 2],
   type: "normal"
 }
