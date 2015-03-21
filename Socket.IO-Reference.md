@@ -8,12 +8,16 @@
 - [emit#call-game](#emitcall-game)
 - [emit#join-game](#emitjoin-game)
 - [emit#start-game](#emitstart-game)
+- [emit#swap-blocks](#emitswap-blocks)
+- [emit#block-wrap-erase](#emitblock-wrap-erase)
 
 [on (Server -> Client)](#on-server---client)
 - [on#join-room](#onjoin-room)
 - [on#leave-room](#onleave-room)
 - [on#called-game](#oncalled-game)
 - [on#start-game](#onstart-game)
+- [on#swap-blocks](#onswap-blocks)
+- [on#block-wrap-erase](#onblock-wrap-erase)
 
 [Object](#object)
 - [Game](#game)
