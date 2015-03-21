@@ -131,6 +131,51 @@ response:
 |gameLimitSeconds|5000|ゲームの制限時間(秒)|
 |delaySeconds|20|現在時刻からゲーム開始までのディレイ時間(秒)|
 
+### emit#swap-blocks
+ブロックを入れ替える。
+
+~~~
+request:
+{
+  blockQuery1: { x: 1, y: 3 },
+  blockQuery2, { x: 2, y: 3 }
+}
+
+response:
+{
+  status: "success",
+  message: "blocks swapped",
+  game: Game
+}
+~~~
+
+### emit#block-wrap-erase
+ブロックを囲んで消す。  
+囲めない場合はユーザエラーを返す。
+
+
+~~~
+request:
+{
+  blockQueries: [
+    { x: 0, y: 0, lineTypeIndex: 0 },
+    { x: 0, y: 1, lineTypeIndex: 1 },
+    { x: 1, y: 1, lineTypeIndex: 0 },
+    { x: 1, y: 0, lineTypeIndex: 1 }
+  ]
+}
+
+response:
+{
+  status: "success",
+  message: "completed block wrap erased",
+  game: Game
+}
+~~~
+
+|name|default|description|
+|:---|------:|:----------|
+|blockQueries.lineTypeIndex|-|ラインの種類 (0: ／, 1: ＼)|
 
 ## on (Server -> Client)
 
@@ -176,6 +221,39 @@ response:
 response:
 {
   game: Game
+}
+~~~
+
+### on#swap-blocks
+ゲーム中に自分か相手のブロックがswapされたら発生する。
+
+~~~
+response:
+{
+  game: game,
+  username: username,
+  blockQuery1: { x: 1, y: 2 },
+  blockQuery2: { x: 2, y: 2 }
+}
+~~~
+
+### on#block-wrap-erase
+ゲーム中に自分か相手のブロックが囲んで消されたら発生する。
+
+~~~
+response:
+{
+  game: Game,
+  username: 'JohnNakazawa',
+  blockQueries: [
+    { x: 0, y: 0, lineTypeIndex: 0 },
+    { x: 0, y: 1, lineTypeIndex: 1 },
+    { x: 1, y: 1, lineTypeIndex: 0 },
+    { x: 1, y: 0, lineTypeIndex: 1 }
+  ],
+  createBlocks: [Block],
+  erasedBlocks: [Block],
+  erasedOjamaNum: 0
 }
 ~~~
 
